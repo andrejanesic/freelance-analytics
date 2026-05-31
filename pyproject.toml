@@ -1,0 +1,67 @@
+[tool.poetry]
+name = "freelance-analytics"
+version = "0.1.0"
+description = "Scrape and analyse the freelancer/remote-job market (a freelance marketplace and two remote-job boards)."
+authors = ["Andreja Nesic <office@andrejanesic.com>"]
+readme = "README.md"
+packages = [{ include = "freelance_analytics", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+# --- scraping ---
+requests = "^2.31.0"
+beautifulsoup4 = "^4.12.3"
+lxml = "^5.2.1"
+selenium = "^4.19.0"
+python-dotenv = "^1.0.1"
+tqdm = "^4.66.2"
+# --- data & viz ---
+pandas = "^2.2.1"
+numpy = "^1.26.4"
+matplotlib = "^3.8.4"
+seaborn = "^0.13.2"
+geopandas = "0.14.4"
+# --- ML / NLP ---
+scikit-learn = "^1.4.1.post1"
+xgboost = "^2.1.0"
+nltk = "^3.8.1"
+spacy = "^3.7.5"
+transformers = "^4.39.3"
+huggingface-hub = "^0.23.0"
+sentence-transformers = "^3.0.1"
+langchain-huggingface = "^0.0.3"
+umap-learn = "^0.5.6"
+editdistance = "^0.8.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+ruff = "^0.5.0"
+black = "^24.4.0"
+pre-commit = "^3.7.0"
+jupyter = "^1.0.0"
+nbconvert = "^7.16.4"
+
+[tool.poetry.scripts]
+scrape-marketplace = "freelance_analytics.scrapers.marketplace:main"
+scrape-board-a = "freelance_analytics.scrapers.jobboard_a:main"
+scrape-board-b = "freelance_analytics.scrapers.jobboard_b:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
